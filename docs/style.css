@@ -176,3 +176,8 @@ footer{display:grid}footer div{gap:16px}
 @media(max-width:380px){.actions .button,.try{font-size:14px;padding:0 10px}.actions svg{display:none}.stage .question{font-size:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{body{background:white;color:black}header,footer,.end,.intro,.rounds,.print,.article .more,summary:after{display:none}#print{margin:0;width:100%}#print p{color:#444;padding:0;font-size:12pt}summary{font-size:13pt;padding:5px 0}h3{break-after:avoid}}
+.setup{margin-top:42px;padding:clamp(18px,4vw,36px);border:1px solid var(--line);border-radius:24px;background:#19191c}
+.setup h2{margin:0 0 12px;font-size:clamp(26px,4vw,38px)}
+.setup details{border-top:1px solid var(--line);border-bottom:0}
+.setup summary{font-size:clamp(16px,2vw,20px);padding:14px 0}
+.setup details:last-child:not([open]) summary{padding-bottom:0}

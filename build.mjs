@@ -55,8 +55,17 @@ page(quiz,'20 Free Pub Quiz Questions and Answers | QuizCast','Play four free pu
 ${rounds.map(([name,list],i)=>`<h3>Round ${i+1} · ${name}</h3>${list.map(([q,a,c,e],j)=>`<details><summary>${j+1}. ${q}</summary><p><strong>${a[c]}.</strong> ${e}</p></details>`).join('')}`).join('')}
 <a class="more" href="${guide}">Let the TV host your next game ${arrow}</a></section>`)
 page(guide,'How to Play a Quiz on TV with iPhones and AirPlay | QuizCast','Connect your iPhone to a TV, host a QuizCast trivia game and invite nearby players. Includes AirPlay, HDMI and Local Network troubleshooting.',
-`<div class="intro"><h1>How to play a quiz<br>on your TV.</h1><p>One big screen, one iPhone or iPad per player, and a few minutes to set up.</p></div>
-<div class="article guide"><h2>1. Choose a host</h2><p>Have everyone <a href="${store}">download QuizCast</a>. Only the host connects to the TV. Choose a category, tap Host and pick your game settings. Built-in categories let you play without AI credits.</p>
+`<div class="intro"><h1>How to play a quiz<br>on your TV.</h1><p>Use your iPhone as a quiz host and let everyone answer on their own iPhone or iPad. An AirPlay TV or a compatible HDMI connection is enough.</p></div>
+<div class="article guide">
+<section class="setup" id="setup">
+<h2>Can I play on my TV?</h2>
+<p>On the host’s iPhone or iPad, open Control Centre and tap Screen Mirroring. What do you see?</p>
+<details name="setup"><summary>My TV is listed</summary><p>Tap the TV name and enter the code if one appears. When you see the iPhone or iPad screen on the TV, open <a href="${store}">QuizCast</a> and host a game. Only the host needs to mirror.</p></details>
+<details name="setup"><summary>My TV is missing</summary><p>Check that both devices are on the same Wi-Fi and look for AirPlay in the TV settings. If the TV only supports Chromecast, try a compatible HDMI adapter instead. You can also <a href="${quiz}">play a sample round here</a> while you check.</p></details>
+<details name="setup"><summary>I’m using an HDMI cable</summary><p>Switch the TV to the HDMI input you plugged into. Check that the host’s Home Screen appears. If it stays blank, confirm that the adapter supports video. Once connected, open <a href="${store}">QuizCast</a> on the host device.</p></details>
+<details name="setup"><summary>The TV works but friends can’t join</summary><p>Keep the host in the lobby. Each friend opens QuizCast and taps Join Game on their own iPhone or iPad. They can leave Screen Mirroring off. <a href="#join">Check Local Network access</a> if the lobby is missing.</p></details>
+</section>
+<h2>1. Choose a host</h2><p>Have everyone <a href="${store}">download QuizCast</a>. Only the host connects to the TV. Choose a category, tap Host and pick your game settings. Built-in categories let you play without AI credits.</p>
 <h2>2. Put the quiz on TV</h2><p>Connect the host device and your AirPlay-compatible TV or Apple TV to the same Wi-Fi network. Open Control Centre, tap <strong>Screen Mirroring</strong> (two overlapping rectangles) and select the display. Enter the code shown on the TV if prompted, then return to QuizCast.</p><p>For a wired setup, use a video adapter or cable compatible with the host device. Select the corresponding HDMI input on the TV.</p>
 <h2>3. Invite everyone to the lobby</h2><p>Leave the host’s lobby open. On each nearby device, tap <strong>Join Game</strong>, allow Local Network access and select the host. Check that the players are listed before starting. You can also start a TV game by yourself.</p>
 <img src="/assets/tv01_lobby.webp" alt="Example of the QuizCast lobby on TV before a game starts">
@@ -65,7 +74,7 @@ page(guide,'How to Play a Quiz on TV with iPhones and AirPlay | QuizCast','Conne
 <h2 id="help">Having trouble connecting?</h2>
 <h3>The TV isn’t on the list</h3><p>Check that AirPlay is enabled on the TV and both devices are on the same Wi-Fi. Choose Screen Mirroring in Control Centre. The audio picker only sends sound. See <a href="https://support.apple.com/en-us/102661">Apple’s mirroring guide</a>.</p>
 <h3>The TV is connected but the lobby is missing</h3><p>Update QuizCast on every device. Stop mirroring, reconnect from Control Centre and return to the host setup. If you’re using a cable, check that it supports video.</p>
-<h3>A friend can’t find my game</h3><p>Turn on Wi-Fi and Bluetooth. In Settings → Privacy &amp; Security → Local Network, allow QuizCast on each device. Avoid isolated guest networks and refresh the list with the host still in the lobby.</p><p>Still stuck? <a href="mailto:nikolay.a.kalchev@gmail.com">Email support</a> with your iPhone model, iOS version and TV setup.</p>
+<h3 id="join">A friend can’t find my game</h3><p>Turn on Wi-Fi and Bluetooth. In Settings → Privacy &amp; Security → Local Network, allow QuizCast on each device. Avoid isolated guest networks and refresh the list with the host still in the lobby.</p><p>Still stuck? <a href="mailto:nikolay.a.kalchev@gmail.com">Email support</a> with your iPhone model, iOS version and TV setup.</p>
 <a class="more" href="${quiz}">Try a quiz in your browser ${arrow}</a></div>`)
 write('docs/robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n')
 write('docs/sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('')+'</urlset>')
