@@ -1,6 +1,7 @@
 import {writeFileSync as write,mkdirSync} from 'node:fs'
 import rounds from './rounds.mjs'
-const origin='https://quizcastparty.com', store='https://apps.apple.com/app/id6763897054?ct=quizcastparty&mt=8'
+const origin='https://quizcastparty.com', store='https://apps.apple.com/app/apple-store/id6763897054?pt=127555167&ct=quizcastparty&mt=8'
+const bannerData=new URL(store).searchParams.toString().replaceAll('&','&amp;')
 const quiz='/pub-quiz-questions/', guide='/play-quiz-on-tv/', faq='/#faq'
 const svg=path=>`<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`
 const down=svg('M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4'), arrow=svg('M4 12h16m-7-7 7 7-7 7')
@@ -14,11 +15,11 @@ function page(path,title,description,content,kind='WebPage',extra={}) {
  const rel=path==='/'?'./':'../'
  const html=`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title>
-<meta name="description" content="${description}"><link rel="canonical" href="${url}"><meta name="apple-itunes-app" content="app-id=6763897054"><meta name="theme-color" content="#111113"><meta property="og:type" content="website"><meta property="og:site_name" content="QuizCast"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="${origin}/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="${description}"><link rel="canonical" href="${url}"><meta name="apple-itunes-app" content="app-id=6763897054, affiliate-data=${bannerData}"><meta name="theme-color" content="#111113"><meta property="og:type" content="website"><meta property="og:site_name" content="QuizCast"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="${origin}/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.jpg"><link rel="apple-touch-icon" href="/assets/icon.jpg"><link rel="stylesheet" href="/style.css"><script type="application/ld+json">${JSON.stringify(schema)}</script><script defer src="/play.js"></script></head>
 <body><header>${brand}<nav><a href="${guide}">How to play</a><a href="${quiz}">Free quizzes</a><a href="${faq}">FAQ</a><a class="small" href="${store}">Get the app</a></nav><button class="menu" aria-label="Menu" aria-expanded="false">${svg('M3 8h18M3 16h18')}</button></header>
 <main>${content}${foot}</main><footer>${brand}<div><a href="${guide}">TV setup</a><a href="${quiz}">Quiz questions</a><a href="mailto:nikolay.a.kalchev@gmail.com">Support</a><a href="https://apps.apple.com/app/id6763897054#privacyHeader">App Store privacy details</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a></div><small>© 2026 Nikolay Kalchev</small></footer>
-<dialog aria-labelledby="qrTitle"><button class="close" aria-label="Close">×</button><h2 id="qrTitle">Get QuizCast</h2><img width="220" height="220" src="/assets/store.svg" alt="QR code for QuizCast on the App Store"><p>Scan with your iPhone or iPad camera.</p><a href="${store}">Open the App Store ↗</a></dialog></body></html>`
+<dialog aria-labelledby="qrTitle"><button class="close" aria-label="Close">×</button><h2 id="qrTitle">Get QuizCast</h2><img width="220" height="220" src="/assets/store.svg?v=2" alt="QR code for QuizCast on the App Store"><p>Scan with your iPhone or iPad camera.</p><a href="${store}">Open the App Store ↗</a></dialog></body></html>`
  mkdirSync('docs'+path,{recursive:true})
  write('docs'+path+'index.html',html.replaceAll('href="/','href="'+rel).replaceAll('src="/','src="'+rel))
  urls.push(url)
