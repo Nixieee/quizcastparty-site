@@ -6,7 +6,7 @@ const svg=path=>`<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 
 const down=svg('M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4'), arrow=svg('M4 12h16m-7-7 7 7-7 7')
 const brand='<a class="brand" href="/"><img src="/assets/icon.jpg" alt="" width="40" height="40">QuizCast</a>'
 const cta=`<a class="button" href="${store}">${down} Download for iPhone</a>`
-const foot=`<section class="end"><img src="/assets/icon.jpg" width="78" height="78" alt=""><h2>Bring your friends.<br><em>We’ll bring the questions.</em></h2><p>Three free TV games. Join a friend’s game for free.</p>${cta}<button class="scan">Scan a QR code</button></section>`
+const foot=`<section class="end"><img src="/assets/icon.jpg" width="78" height="78" alt=""><h2>Bring your friends.<br>We’ll bring the questions.</h2><p>Three free TV games. Join a friend’s game for free.</p>${cta}<button class="scan">Scan a QR code</button></section>`
 const urls=[]
 function page(path,title,description,content,kind='WebPage',extra={}) {
  const url=origin+path
@@ -38,24 +38,24 @@ const faqs=[
 ['Can friends join with Android phones?','QuizCast currently supports iPhone and iPad. Anyone can play the sample quizzes on this website in a browser.'],
 ['Why can’t I see my friend’s game?',`Keep the host’s lobby open and the devices nearby. Enable Wi-Fi and Bluetooth, allow Local Network access for QuizCast, then refresh Join Game. <a href="${guide}#help">More troubleshooting tips.</a>`]]
 page('/','QuizCast – Play a Pub Quiz on TV with iPhone and iPad','Turn your TV into a trivia game. Host with AirPlay, answer on nearby iPhones or iPads and see scores on the big screen. Try a free five-question round.',
-`<div class="hero"><h1>Quiz night.<br>On the <em>big screen.</em></h1><p>Questions on your TV. Everyone answers on their own phone.</p>
+`<div class="hero"><h1>Quiz night.<br>On the big screen.</h1><p>Questions on your TV. Everyone answers on their own phone.</p>
 <div class="actions">${cta}<a class="try" href="#play">${svg('M7 4L20 12 7 20Z')} Try a round</a></div>
 <small>iPhone &amp; iPad · 3 free TV games · No subscription</small></div>
 <div id="play">${game(0,true)}</div>
 <div class="caption">Interactive preview · Pick an answer to play</div>
-<section class="story"><h2>Everyone gets to play.<br><em>Even the host.</em></h2>
+<section class="story"><h2>Everyone gets to play.<br>Even the host.</h2>
 <div class="steps">${[['01_home','Pick a topic','Choose a ready-made round or spend a credit to create one about a topic your friends love.'],['02_tv','Connect your TV','Open Screen Mirroring and choose your AirPlay display, or plug in a compatible video cable.'],['04_answer','Play together','Friends tap Join Game on their own device. You answer too, while the TV keeps score.']].map(([img,t,d])=>`<article><h3>${t}</h3><p>${d}</p><img loading="lazy" src="/assets/${img}.webp" alt="QuizCast app – ${t}"></article>`).join('')}</div>
 <a class="more" href="${guide}">How to set up a TV game ${arrow}</a></section>
 <section class="promo"><div><h2>Got five minutes?</h2><p>Play four free rounds here, or read the questions aloud at your next pub quiz.</p><a class="more" href="${quiz}">Play the free quizzes ${arrow}</a></div><div class="stack" aria-hidden="true"><b>?</b><b>?</b><b>?</b></div></section>
 <section class="faq" id="faq"><h2>Questions?</h2>${faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`, 'SoftwareApplication',{operatingSystem:'iOS 17 or later, iPadOS 17 or later',applicationCategory:'GameApplication',downloadUrl:store,image:origin+'/assets/icon.jpg',offers:{'@type':'Offer',price:'0',priceCurrency:'USD',description:'Free download with optional in-app purchases'}})
 page(quiz,'20 Free Pub Quiz Questions and Answers | QuizCast','Play four free pub quiz rounds about general knowledge, geography, food and animals. Reveal the answers or print the questions for your quiz night.',
-`<div class="intro"><h1>Free pub quiz<br><em>questions &amp; answers.</em></h1><p>Four rounds. Five questions each. Play here or <a href="#print">jump to the host’s sheet</a>.</p></div>
+`<div class="intro"><h1>Free pub quiz<br>questions &amp; answers.</h1><p>Four rounds. Five questions each. Play here or <a href="#print">jump to the host’s sheet</a>.</p></div>
 <div class="rounds"><div class="picks">${rounds.map(([name],i)=>`<button aria-pressed="${i===0}">${name}</button>`).join('')}</div>${rounds.map((_,i)=>game(i)).join('')}</div>
 <section id="print" class="article"><button class="print">Print quiz</button><h2>Host’s sheet</h2><p>Read each question aloud. Award one point per correct answer. The highest total out of 20 wins.</p>
 ${rounds.map(([name,list],i)=>`<h3>Round ${i+1} · ${name}</h3>${list.map(([q,a,c,e],j)=>`<details><summary>${j+1}. ${q}</summary><p><strong>${a[c]}.</strong> ${e}</p></details>`).join('')}`).join('')}
 <a class="more" href="${guide}">Let the TV host your next game ${arrow}</a></section>`)
 page(guide,'How to Play a Quiz on TV with iPhones and AirPlay | QuizCast','Connect your iPhone to a TV, host a QuizCast trivia game and invite nearby players. Includes AirPlay, HDMI and Local Network troubleshooting.',
-`<div class="intro"><h1>How to play a quiz<br><em>on your TV.</em></h1><p>One big screen, one iPhone or iPad per player, and a few minutes to set up.</p></div>
+`<div class="intro"><h1>How to play a quiz<br>on your TV.</h1><p>One big screen, one iPhone or iPad per player, and a few minutes to set up.</p></div>
 <div class="article guide"><h2>1. Choose a host</h2><p>Have everyone <a href="${store}">download QuizCast</a>. Only the host connects to the TV. Choose a category, tap Host and pick your game settings. Built-in categories let you play without AI credits.</p>
 <h2>2. Put the quiz on TV</h2><p>Connect the host device and your AirPlay-compatible TV or Apple TV to the same Wi-Fi network. Open Control Centre, tap <strong>Screen Mirroring</strong> (two overlapping rectangles) and select the display. Enter the code shown on the TV if prompted, then return to QuizCast.</p><p>For a wired setup, use a video adapter or cable compatible with the host device. Select the corresponding HDMI input on the TV.</p>
 <h2>3. Invite everyone to the lobby</h2><p>Leave the host’s lobby open. On each nearby device, tap <strong>Join Game</strong>, allow Local Network access and select the host. Check that the players are listed before starting. You can also start a TV game by yourself.</p>
