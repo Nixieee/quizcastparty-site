@@ -11,4 +11,4 @@ python3 -m http.server 8832 --bind 127.0.0.1 --directory docs
 
 Open http://127.0.0.1:8832 and test the home round, all quiz topics, printing and TV guide. Commit source and generated files together and push main to publish. The QR image and share card are static assets. Regenerate the QR if the App Store destination changes.
 
-Inter Tight is distributed under the license in docs/assets/font-license.txt.
+Typography uses the native system font, including San Francisco on Apple devices. No font downloads are required.
